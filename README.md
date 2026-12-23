@@ -9,20 +9,20 @@ Offline-first static web app for Android Chrome + passive dual-lens VR viewers.
 
 ## Current implementation
 - Local image/video import (JPEG, PNG, WebP, MP4, WebM); metadata and Blob records stored in IndexedDB.
-- WebGL renderer draws independent left/right eye viewports for VR modes; mono panorama sources are duplicated to both eyes, while SBS/TB sources are mapped to the corresponding eye.
+- WebGL renderer draws independent left/right eye viewports. SBS/TB content is sampled from the matching half for each eye; Mono content is duplicated. Eye swap is available for incorrectly authored sources.
 - Library filenames are visually shortened to 12 characters (full name remains available on hover/title); each item has explicit Play and Delete actions.
-- 2D Cinema uses a centered 16:9 viewing frame; VR modes use two circular/oval lens windows across the phone display.
+- 2D Cinema preserves source aspect ratio in a centered 16:9 viewing area. VR mode uses two side-by-side eye viewports with optional oval edge mask; it does not crop each eye to a hard circle.
 - 2D cinema mode; panorama sampling for 180°/360° equirectangular media.
 - Mono, side-by-side and top-bottom source layouts; sensor permission, smoothing, recenter, touch drag fallback.
-- Calibration controls: zoom, offsets, FOV, approximate radial distortion and vignette.
+- Calibration controls: zoom, global offsets, stereo alignment offset, FOV, Brown-style radial K1/K2 approximation, vignette, oval mask and eye swap. Distortion and vignette default to zero until calibrated.
 - PWA shell cache and offline app shell.
 
 ## Important limitations (honest)
 - Renderer is a small custom WebGL implementation, **not Three.js**. Three.js could not be bundled in this environment without retrieving its package source; no CDN dependency was introduced.
 - SBS expects one video/image containing left-eye and right-eye views side by side. The app maps each half to its corresponding eye; it does not create two separate video files or synthesize depth from ordinary 2D media. Mono content in VR180/360 is duplicated for both eyes and remains 2D.
 - VR180 expects a compatible equirectangular 180° source; fisheye / dual-fisheye formats are not automatically converted.
-- Lens distortion is a generic radial approximation; true optical calibration requires the specific headset lens profile.
-- The IPD slider is stored as a calibration parameter but does not yet shift camera projection by physical eye separation.
+- Lens distortion is a per-eye radial approximation, not Google Cardboard’s device-specific distortion mesh. Correct K1/K2, optical centers and lens geometry depend on the exact headset; use a grid test through the physical lenses and keep distortion at zero until adjusted. The viewer profile does not yet import Cardboard QR/device parameters.
+- Stereo alignment is a small opposing horizontal image shift for the two eyes. It is not a physical IPD measurement and cannot replace adjusting the viewer or loading a measured headset profile.
 - Video audio starts muted to comply with browser autoplay policies; tap unmute after playback.
 - IndexedDB Blob persistence is quota-dependent. Large media may fail to store; the app does not upload media.
 - PWA offline shell is cached after the first successful HTTPS visit. Imported media is kept in IndexedDB on that device, not in the service-worker cache.
