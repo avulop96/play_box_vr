@@ -13,9 +13,19 @@ vec2 sourceUV(vec2 q){
   if(layoutMode<1.5)return vec2(q.x*.5+e*.5,q.y);
   return vec2(q.x,q.y*.5+(1.-e)*.5);
 }
-vec2 fitAspect(vec2 q,float frameAspect,float viewAspect){
-  if(frameAspect>viewAspect) q.y*=viewAspect/frameAspect;
-  else q.x*=frameAspect/viewAspect;
+vec2 fitAspect(vec2 q,float frameAspect,float viewAspect,out float inside){
+  // Contain: preserve the complete source frame and letterbox/pillarbox
+  // instead of stretching or cropping it to the viewport.
+  inside=1.;
+  if(frameAspect>viewAspect){
+    float visibleY=viewAspect/frameAspect;
+    if(abs(q.y)>visibleY) inside=0.;
+    q.y*=frameAspect/viewAspect;
+  }else{
+    float visibleX=frameAspect/viewAspect;
+    if(abs(q.x)>visibleX) inside=0.;
+    q.x*=viewAspect/frameAspect;
+  }
   return q;
 }
 void main(){
@@ -36,13 +46,15 @@ void main(){
   vec3 col=vec3(0.);
   if(mode<.5){
     float frameAspect=sourceSize.x/sourceSize.y;
+    // Each eye receives one half of SBS or top/bottom source.
     if(layoutMode>.5)frameAspect=layoutMode<1.5?frameAspect*.5:frameAspect*2.;
-    vec2 q=fitAspect(warped,frameAspect,aspect);
+    float inside=1.;
+    vec2 q=fitAspect(warped,frameAspect,aspect,inside);
     q*=zoom;
     q.x+=(eyeIndex<.5?-stereoOffset:stereoOffset)*2.;
     q+=offset*2.;
     vec2 t=q*.5+.5;
-    if(t.x<0.||t.x>1.||t.y<0.||t.y>1.)col=vec3(0.);
+    if(inside<.5||t.x<0.||t.x>1.||t.y<0.||t.y>1.)col=vec3(0.);
     else col=texture2D(tex,sourceUV(t)).rgb;
   }else{
     float fx=tan(radians(fov)*.5);
@@ -79,7 +91,6 @@ export class VRRenderer{
   }
   programCreate(vs,fs){const g=this.gl,compile=(type,src)=>{const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));return s;};const p=g.createProgram();g.attachShader(p,compile(g.VERTEX_SHADER,vs));g.attachShader(p,compile(g.FRAGMENT_SHADER,fs));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));return p;}
   setSource(source){this.source=source;this.sourceWidth=source.videoWidth||source.naturalWidth||source.width||1;this.sourceHeight=source.videoHeight||source.naturalHeight||source.height||1;this.ready=true;}
-  clearSource(){this.source=null;this.ready=false;this.sourceWidth=1;this.sourceHeight=1;}
   resize(){const d=Math.min(devicePixelRatio||1,1.7),w=Math.max(1,Math.floor(this.canvas.clientWidth*d)),h=Math.max(1,Math.floor(this.canvas.clientHeight*d));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}}
   render(orientation={yaw:0,pitch:0}){
     this.resize();const g=this.gl,s=this.settings,w=this.canvas.width,h=this.canvas.height;if(!this.ready)return;
