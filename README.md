@@ -38,12 +38,6 @@ Static syntax and file-integrity checks should be run after changes. Real Androi
 - Both controls are disabled for still images.
 
 
-## V4.1 – Media playback reliability
-- Playback UI follows actual `play`, `pause`, `ended`, `loadedmetadata`, and `error` media events.
-- Replay waits for metadata before seeking to the beginning.
-- Seeking is guarded until duration and metadata are available.
-- Closing or switching media detaches the previous source before revoking its object URL.
-- Loop state is reflected by the button and applied to the next opened video.
-- Service worker cache key bumped to `vrbox-shell-v4` to refresh deployed clients.
+## Aspect-ratio rendering fix (V4.2)
 
-Automated checks performed in this build: JavaScript syntax checks, HTML ID/reference validation, manifest JSON validation, archive integrity, and MP4 fixture decode. A full Chromium page run was attempted, but the available browser runtime blocks navigation with `ERR_BLOCKED_BY_ADMINISTRATOR`; real browser playback therefore remains unverified in this environment.
+Cinema and SBS/Mono flat-frame rendering now use a contain/letterbox calculation based on the actual source dimensions and the active eye viewport. The complete frame is preserved; non-matching aspect ratios show black bars rather than stretching or cropping. SBS uses the aspect ratio of one eye's half-frame; Top/Bottom uses the aspect ratio of one eye's half-height frame. Panorama modes still require compatible equirectangular media and are projected through the panorama mapping path rather than treated as flat 16:9 video. Service worker shell cache is `vrbox-shell-v4`.

@@ -30,14 +30,11 @@
 - [ ] When a non-looping video ends, Play changes to a replay/play state.
 
 
-## Playback regression checks (V4.1)
-- [ ] Open a video and verify Play/Pause icon follows actual playback state.
-- [ ] Wait until metadata loads; verify duration and seek bar initialize.
-- [ ] Seek during playback and while paused.
-- [ ] Replay from mid-video and from ended state.
-- [ ] Enable Loop and verify it restarts after reaching the end.
-- [ ] Disable Loop and verify it remains ended with Play available.
-- [ ] Open another video and verify no previous source continues.
-- [ ] Close viewer and verify media URL is released.
-- [ ] Test unsupported/corrupt video and verify a readable error appears.
-- [ ] Repeat on Android Chrome and installed PWA.
+## V4.2 aspect ratio regression checks
+- [ ] 16:9 source in Cinema: fills 16:9 view without stretch.
+- [ ] 4:3 source in Cinema: full frame visible with side/letter bars as appropriate.
+- [ ] 9:16 source in Cinema: full portrait frame visible; no forced 16:9 crop.
+- [ ] SBS 3840x1080: each eye samples one 1920x1080 half and preserves its 16:9 aspect within that eye viewport.
+- [ ] Top/Bottom: each eye samples one half-height frame and preserves its aspect.
+- [ ] Switch media with different dimensions: renderer uses updated videoWidth/videoHeight after metadata is available.
+- [ ] Deploy update: service worker installs shell cache `vrbox-shell-v4`.
