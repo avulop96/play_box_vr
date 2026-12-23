@@ -1,0 +1,11 @@
+# Manual acceptance checklist
+- [ ] Open on Android Chrome over HTTPS.
+- [ ] Import JPEG/PNG/WebP and MP4/WebM.
+- [ ] Reload and confirm IndexedDB library persistence.
+- [ ] Confirm stereo left/right viewport split in landscape.
+- [ ] Confirm 180/360 panorama orientation and seam behavior.
+- [ ] Grant/revoke device orientation permission; test recenter.
+- [ ] Test touch drag when sensor is off.
+- [ ] Test calibration sliders and reload persistence.
+- [ ] Install PWA, reload once, then test offline shell.
+- [ ] Test large files and storage quota behavior on target device.

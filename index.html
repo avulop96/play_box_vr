@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10"><meta name="description" content="Offline-first VR Box media player">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./styles.css"><title>VR Box Player</title>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar"><a class="brand" href="#"><span class="brandmark">◉</span><span>VR BOX <b>PLAYER</b></span></a><div class="top-actions"><span id="status" class="status">READY</span><button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙</button></div></header>
+    <section id="home" class="home">
+      <div class="hero"><div class="eyebrow">IMMERSIVE MEDIA PLAYER</div><h1>Your world.<br><em>Two lenses.</em></h1><p>Biến điện thoại Android thành màn hình VR cá nhân.</p>
+        <label class="primary-btn">＋ Chọn ảnh / video<input id="filePicker" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple hidden></label>
+      </div>
+      <div class="quick-grid"><button class="quick-card" data-mode="cinema"><span>▣</span><b>2D Cinema</b><small>Màn hình ảo</small></button><button class="quick-card" data-mode="sbs"><span>◫</span><b>SBS 3D</b><small>Trái / phải</small></button><button class="quick-card" data-mode="180"><span>◉</span><b>VR 180°</b><small>Half sphere</small></button><button class="quick-card" data-mode="360"><span>◎</span><b>VR 360°</b><small>Panorama</small></button></div>
+      <section class="library"><div class="section-head"><div><div class="eyebrow">ON THIS DEVICE</div><h2>Thư viện</h2></div><button id="clearLibrary" class="text-btn">Xóa thư viện</button></div><div id="mediaList" class="media-list"><div class="empty">Chưa có nội dung. Hãy chọn ảnh hoặc video từ thiết bị.</div></div></section>
+      <footer>LOCAL FIRST <span>•</span> NO ACCOUNT <span>•</span> NO UPLOAD</footer>
+    </section>
+    <section id="viewer" class="viewer hidden">
+      <canvas id="vrCanvas"></canvas><video id="video" playsinline webkit-playsinline muted hidden></video><img id="imageSource" hidden alt="">
+      <div id="hud" class="hud">
+        <div class="hud-top"><button id="backBtn" class="hud-btn">‹ <span>Thư viện</span></button><div id="mediaTitle">VR VIEWER</div><button id="recenterBtn" class="hud-btn">◎ <span>Recenter</span></button></div>
+        <div class="hud-bottom"><div class="playrow"><button id="playBtn" class="round-btn">Ⅱ</button><div class="timeline"><input id="seek" type="range" min="0" max="1000" value="0"><div class="time"><span id="currentTime">00:00</span><span id="duration">00:00</span></div></div><button id="muteBtn" class="hud-btn">◖))</button></div>
+          <div class="toolrow"><select id="mode"><option value="cinema">2D Cinema</option><option value="sbs">SBS 3D</option><option value="180">VR 180°</option><option value="360">VR 360°</option></select><select id="layout"><option value="mono">Mono</option><option value="sbs">Stereo SBS</option><option value="tb">Stereo Top-Bottom</option></select><button id="sensorBtn" class="hud-btn">◎ Sensor</button><button id="fitBtn" class="hud-btn">⛶ Fullscreen</button></div>
+        </div>
+      </div>
+      <button id="showHud" class="show-hud">＋</button>
+    </section>
+    <section id="settings" class="settings hidden"><div class="settings-head"><button id="closeSettings" class="hud-btn">‹ Back</button><h2>Thiết lập VR</h2></div>
+      <div class="setting-group"><h3>Optical calibration</h3><label>IPD <output id="ipdOut">0</output><input id="ipd" type="range" min="0" max="0.12" step="0.002" value="0.035"></label><label>Zoom <output id="zoomOut">1.00</output><input id="zoom" type="range" min="0.6" max="2.2" step="0.01" value="1"></label><label>Horizontal offset <output id="xOut">0</output><input id="offsetX" type="range" min="-0.3" max="0.3" step="0.005" value="0"></label><label>Vertical offset <output id="yOut">0</output><input id="offsetY" type="range" min="-0.3" max="0.3" step="0.005" value="0"></label><label>FOV <output id="fovOut">90°</output><input id="fov" type="range" min="55" max="120" value="90"></label><label>Lens distortion <output id="distOut">0.12</output><input id="distortion" type="range" min="0" max="0.4" step="0.01" value="0.12"></label><label>Vignette <output id="vigOut">0.2</output><input id="vignette" type="range" min="0" max="0.8" step="0.01" value="0.2"></label></div>
+      <div class="setting-group"><h3>Motion</h3><label>Sensor sensitivity <output id="sensOut">1.0</output><input id="sensitivity" type="range" min="0.3" max="2" step="0.1" value="1"></label><label class="switchline"><span>Invert horizontal</span><input id="invertX" type="checkbox"></label><label class="switchline"><span>Invert vertical</span><input id="invertY" type="checkbox"></label></div>
+      <div class="settings-actions"><button id="resetSettings" class="secondary-btn">Khôi phục mặc định</button><button id="saveSettings" class="primary-btn">Lưu cấu hình</button></div>
+      <p class="note">Lưu ý: Distortion/vignette là hiệu chỉnh gần đúng, không thay thế thông số quang học của từng mẫu kính.</p>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body></html>
