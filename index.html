@@ -18,10 +18,10 @@
       <footer>LOCAL FIRST <span>•</span> NO ACCOUNT <span>•</span> NO UPLOAD</footer>
     </section>
     <section id="viewer" class="viewer hidden">
-      <canvas id="vrCanvas"></canvas><video id="video" playsinline webkit-playsinline muted hidden></video><img id="imageSource" hidden alt="">
+      <canvas id="vrCanvas"></canvas><video id="video" playsinline webkit-playsinline preload="metadata" muted hidden></video><img id="imageSource" hidden alt="">
       <div id="hud" class="hud">
         <div class="hud-top"><button id="backBtn" class="hud-btn">‹ <span>Thư viện</span></button><div id="mediaTitle">VR VIEWER</div><button id="recenterBtn" class="hud-btn">◎ <span>Recenter</span></button></div>
-        <div class="hud-bottom"><div class="playrow"><button id="playBtn" class="round-btn">Ⅱ</button><div class="timeline"><input id="seek" type="range" min="0" max="1000" value="0"><div class="time"><span id="currentTime">00:00</span><span id="duration">00:00</span></div></div><button id="muteBtn" class="hud-btn">◖))</button></div>
+        <div class="hud-bottom"><div class="playrow"><button id="playBtn" class="round-btn" aria-label="Tạm dừng">Ⅱ</button><button id="replayBtn" class="hud-btn media-control" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">↻</button><div class="timeline"><input id="seek" type="range" min="0" max="1000" value="0"><div class="time"><span id="currentTime">00:00</span><span id="duration">00:00</span></div></div><button id="loopBtn" class="hud-btn media-control" aria-label="Lặp lại video: tắt" aria-pressed="false" title="Lặp lại video">⟲</button><button id="muteBtn" class="hud-btn">◖))</button></div>
           <div class="toolrow"><select id="mode"><option value="cinema">2D Cinema</option><option value="sbs">SBS 3D</option><option value="180">VR 180°</option><option value="360">VR 360°</option></select><select id="layout"><option value="mono">Mono</option><option value="sbs">Stereo SBS</option><option value="tb">Stereo Top-Bottom</option></select><button id="sensorBtn" class="hud-btn">◎ Sensor</button><button id="fitBtn" class="hud-btn">⛶ Fullscreen</button></div>
         </div>
       </div>

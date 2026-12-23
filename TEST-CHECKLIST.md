@@ -21,3 +21,23 @@
 - [ ] Oval mask can be disabled; verify its edge does not crop important content.
 - [ ] Test left/right swap and stereo alignment on the actual viewer.
 - [ ] Verify orientation and fullscreen on Android Chrome in landscape.
+
+## Playback controls
+- [ ] Replay button seeks the current video to 00:00 and starts playback.
+- [ ] Loop toggle repeats the current video automatically when it reaches the end.
+- [ ] Loop toggle state follows the active video element and can be turned off.
+- [ ] Replay and loop controls are disabled for still images.
+- [ ] When a non-looping video ends, Play changes to a replay/play state.
+
+
+## Playback regression checks (V4.1)
+- [ ] Open a video and verify Play/Pause icon follows actual playback state.
+- [ ] Wait until metadata loads; verify duration and seek bar initialize.
+- [ ] Seek during playback and while paused.
+- [ ] Replay from mid-video and from ended state.
+- [ ] Enable Loop and verify it restarts after reaching the end.
+- [ ] Disable Loop and verify it remains ended with Play available.
+- [ ] Open another video and verify no previous source continues.
+- [ ] Close viewer and verify media URL is released.
+- [ ] Test unsupported/corrupt video and verify a readable error appears.
+- [ ] Repeat on Android Chrome and installed PWA.

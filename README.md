@@ -30,3 +30,20 @@ Offline-first static web app for Android Chrome + passive dual-lens VR viewers.
 
 ## Validation
 Static syntax and file-integrity checks should be run after changes. Real Android headset, device orientation, fullscreen, media codec, GPU and offline-install behavior still require device testing.
+
+
+### Playback controls
+- Replay (↻) seeks the active video to the beginning and starts it again.
+- Loop (⟲) toggles native video looping for the active video; it is off by default.
+- Both controls are disabled for still images.
+
+
+## V4.1 – Media playback reliability
+- Playback UI follows actual `play`, `pause`, `ended`, `loadedmetadata`, and `error` media events.
+- Replay waits for metadata before seeking to the beginning.
+- Seeking is guarded until duration and metadata are available.
+- Closing or switching media detaches the previous source before revoking its object URL.
+- Loop state is reflected by the button and applied to the next opened video.
+- Service worker cache key bumped to `vrbox-shell-v4` to refresh deployed clients.
+
+Automated checks performed in this build: JavaScript syntax checks, HTML ID/reference validation, manifest JSON validation, archive integrity, and MP4 fixture decode. A full Chromium page run was attempted, but the available browser runtime blocks navigation with `ERR_BLOCKED_BY_ADMINISTRATOR`; real browser playback therefore remains unverified in this environment.
