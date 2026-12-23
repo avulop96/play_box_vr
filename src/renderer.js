@@ -79,6 +79,7 @@ export class VRRenderer{
   }
   programCreate(vs,fs){const g=this.gl,compile=(type,src)=>{const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));return s;};const p=g.createProgram();g.attachShader(p,compile(g.VERTEX_SHADER,vs));g.attachShader(p,compile(g.FRAGMENT_SHADER,fs));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));return p;}
   setSource(source){this.source=source;this.sourceWidth=source.videoWidth||source.naturalWidth||source.width||1;this.sourceHeight=source.videoHeight||source.naturalHeight||source.height||1;this.ready=true;}
+  clearSource(){this.source=null;this.ready=false;this.sourceWidth=1;this.sourceHeight=1;}
   resize(){const d=Math.min(devicePixelRatio||1,1.7),w=Math.max(1,Math.floor(this.canvas.clientWidth*d)),h=Math.max(1,Math.floor(this.canvas.clientHeight*d));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}}
   render(orientation={yaw:0,pitch:0}){
     this.resize();const g=this.gl,s=this.settings,w=this.canvas.width,h=this.canvas.height;if(!this.ready)return;
